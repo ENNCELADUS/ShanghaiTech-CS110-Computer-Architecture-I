@@ -1,4 +1,5 @@
 #include "queue.h"
+#include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -57,7 +58,13 @@ double back(Queue *queue)
   if (queue == NULL)
   {
     fprintf(stderr, "back: queue is NULL\n");
-    return 0.0;
+    return NAN;
+  }
+
+  if (queue->size == 0)
+  {
+    fprintf(stderr, "back: queue is empty\n");
+    return NAN;
   }
 
   return queue->data[queue->size - 1];
