@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+
+# Build / temp
+tmp/
+dist/
+build/
+
+# Local archives or downloaded course artifacts
+*.zip
+*.tar
+*.tar.gz
