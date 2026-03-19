@@ -12,8 +12,12 @@ __pycache__/
 tmp/
 dist/
 build/
+*.o
 
 # Local archives or downloaded course artifacts
 *.zip
 *.tar
 *.tar.gz
+
+# Lab binaries
+labs/lab-02/work/lab2/lab2
