@@ -5,9 +5,22 @@
 Queue *queue_create(void)
 {
   Queue *queue = malloc(sizeof(Queue));
+  if (queue == NULL)
+  {
+    fprintf(stderr, "queue_create: failed to allocate queue\n");
+    return NULL;
+  }
+
   queue->size = 0;
   queue->capacity = QUEUE_INITIAL_CAPACITY;
   queue->data = malloc(sizeof(double) * queue->capacity);
+  if (queue->data == NULL)
+  {
+    fprintf(stderr, "queue_create: failed to allocate queue data\n");
+    free(queue);
+    return NULL;
+  }
+
   return queue;
 }
 
@@ -17,8 +30,15 @@ void push(Queue *queue, double element)
   if (queue->size == queue->capacity)
   {
     int capacity = queue->capacity * 2;
+    double *new_data = realloc(queue->data, sizeof(double) * capacity);
 
-    queue->data = realloc(queue->data, sizeof(double) * capacity);
+    if (new_data == NULL)
+    {
+      fprintf(stderr, "push: failed to grow queue\n");
+      return;
+    }
+
+    queue->data = new_data;
     queue->capacity = capacity;
   }
 
@@ -38,4 +58,3 @@ void queue_free(Queue *queue)
   free(queue->data);
   free(queue);
 }
-

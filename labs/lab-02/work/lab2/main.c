@@ -4,6 +4,11 @@
 int main(void)
 {
   Queue *queue = queue_create();
+  if (queue == NULL)
+  {
+    return 1;
+  }
+
   for (int i = 0; i < 100; ++i)
   {
     push(queue, i * 10);
