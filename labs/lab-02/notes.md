@@ -14,6 +14,7 @@
 - Use `set args arg1 arg2`, then `run`. You can also use `run arg1 arg2`.
 - 2. How do you set a breakpoint which only occurs when a set of conditions is true?
 - Use `break LOCATION if CONDITION`, for example `break main.c:14 if i == 10`.
+- To cancel a breakpoint, use `delete BREAKPOINT_NUMBER`, for example `delete 1`. You can check breakpoint numbers with `info breakpoints`.
 - 3. How do you execute the next line of C code in the program after stopping at a breakpoint?
 - Use `next`.
 - 4. How do you debug inside the function instead of running the whole function call at once?
