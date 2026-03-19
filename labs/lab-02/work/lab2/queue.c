@@ -80,3 +80,14 @@ void queue_free(Queue *queue)
   free(queue->data);
   free(queue);
 }
+
+void another_queue_free(Queue **queue)
+{
+  if (queue == NULL || *queue == NULL)
+  {
+    return;
+  }
+
+  queue_free(*queue);
+  *queue = NULL;
+}
