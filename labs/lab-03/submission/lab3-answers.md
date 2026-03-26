@@ -16,32 +16,6 @@
 - `j label`：即 Jump，意为无条件跳转到给定的 `label`（标签地址）。它在底层会被展开为 `jal x0, label`（Jump and Link），通过跳转并将返回地址保存到硬连线为 0 的寄存器 `x0` 中（即直接丢弃返回地址），实现纯粹的无条件跳转。
 - `la rd, symbol`：即 Load Address，意为将某个符号（如数组或变量名称）在内存中的实际物理地址加载到寄存器 `rd` 中。它通常会被展开为 `auipc` 加 `addi` 的组合指令：因为一条指令无法装下完整的 32 位地址，所以先用 `auipc` 将相对于当前 PC (程序计数器) 的高 20 位地址存入 `rd`，再用 `addi` 加上低 12 位的偏移量，从而拼出完整的内存地址。
 
-### 3. What number did the program output? What does it represent?
-
-程序输出的是 `34`。
-
-如果按从 0 开始编号，它表示第 9 个斐波那契数：
-
-```text
-F(0)=0, F(1)=1, ..., F(9)=34
-```
-
-程序先读入 `n = 9`，然后执行 9 次斐波那契更新循环。
-
-### 4. At what address is `n` stored in memory?
-
-在 Venus 的默认内存布局中，`n` 存放在地址 `0x10000000`。
-
-它是这个程序 `.data` 段中的第一个字。
-
-### 5. How do you make it compute the 13th Fibonacci number without editing the file?
-
-在模拟器中，当 `lw t3, 0(t3)` 执行完之后，把循环计数寄存器的值从 `9` 改成 `13`。
-
-- 需要修改的寄存器：`t3`
-- 修改后的值：`13`
-- 结果：程序会输出 `233`，也就是 `F(13)`
-
 ## Exercise 2.1
 
 ### The register representing `k`
