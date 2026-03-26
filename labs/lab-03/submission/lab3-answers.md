@@ -1,48 +1,46 @@
 # Lab 3 Answers
 
-Source page: <https://faculty.sist.shanghaitech.edu.cn/liust/courses/labs/Lab3.html>
-
 ## Exercise 1
 
 ### 1. What do `.data`, `.word`, and `.text` mean?
 
-- `.data` starts the data section, used for static data stored in memory.
-- `.word` allocates a 32-bit word and optionally initializes it.
-- `.text` starts the code section, where executable instructions live.
+- `.data` 表示数据段的开始，用来存放全局和静态数据。
+- `.word` 用来分配一个 32 位字，并且可以在分配时直接初始化。
+- `.text` 表示代码段的开始，用来存放可执行指令。
 
-In terms of memory layout, `.text` corresponds to program instructions, while `.data` corresponds to initialized static/global data.
+从内存布局来看，`.text` 对应程序指令，`.data` 对应已经初始化的静态或全局数据。
 
 ### 2. What basic instructions are the pseudo instructions converted to?
 
-- `mv rd, rs` expands to `addi rd, rs, 0`
-- `j label` expands to `jal x0, label`
-- `la rd, symbol` expands to address-materialization instructions, typically `auipc` plus `addi` in Venus/toolchain output
+- `mv rd, rs`：即 Move，意为将寄存器 `rs` 中的值复制到寄存器 `rd`。它在底层会被展开为 `addi rd, rs, 0`，相当于把 `rs` 的值加上 0 并存入 `rd`，从而实现值的拷贝。
+- `j label`：即 Jump，意为无条件跳转到给定的 `label`（标签地址）。它在底层会被展开为 `jal x0, label`（Jump and Link），通过跳转并将返回地址保存到硬连线为 0 的寄存器 `x0` 中（即直接丢弃返回地址），实现纯粹的无条件跳转。
+- `la rd, symbol`：即 Load Address，意为将某个符号（如数组或变量名称）在内存中的实际物理地址加载到寄存器 `rd` 中。它通常会被展开为 `auipc` 加 `addi` 的组合指令：因为一条指令无法装下完整的 32 位地址，所以先用 `auipc` 将相对于当前 PC (程序计数器) 的高 20 位地址存入 `rd`，再用 `addi` 加上低 12 位的偏移量，从而拼出完整的内存地址。
 
 ### 3. What number did the program output? What does it represent?
 
-The program outputs `34`.
+程序输出的是 `34`。
 
-This is the 9th Fibonacci number under 0-indexed numbering:
+如果按从 0 开始编号，它表示第 9 个斐波那契数：
 
 ```text
 F(0)=0, F(1)=1, ..., F(9)=34
 ```
 
-The program loads `n = 9`, then iterates the Fibonacci update loop 9 times.
+程序先读入 `n = 9`，然后执行 9 次斐波那契更新循环。
 
 ### 4. At what address is `n` stored in memory?
 
-In Venus' default memory layout, `n` is stored at `0x10000000`.
+在 Venus 的默认内存布局中，`n` 存放在地址 `0x10000000`。
 
-That is the first word in the `.data` segment of this program.
+它是这个程序 `.data` 段中的第一个字。
 
 ### 5. How do you make it compute the 13th Fibonacci number without editing the file?
 
-Change the loop counter register from `9` to `13` in the simulator after `lw t3, 0(t3)` executes.
+在模拟器中，当 `lw t3, 0(t3)` 执行完之后，把循环计数寄存器的值从 `9` 改成 `13`。
 
-- Register to modify: `t3`
-- New value: `13`
-- Result: the program should print `233`, which is `F(13)`
+- 需要修改的寄存器：`t3`
+- 修改后的值：`13`
+- 结果：程序会输出 `233`，也就是 `F(13)`
 
 ## Exercise 2.1
 

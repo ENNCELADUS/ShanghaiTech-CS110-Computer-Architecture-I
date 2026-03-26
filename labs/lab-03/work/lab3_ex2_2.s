@@ -30,10 +30,14 @@ loop:
 	lw t5, 0(t4)
 	beq t5, x0, exit
 	add t6, t2, t3
-	sw t5, 0(t6)
+	andi t4, t0, 1
+	beq t4, x0, even_case
+	sw t0, 0(t6)
 	addi t0, t0, 1
 	jal x0, loop
-next:
+even_case:
+	slli t5, t5, 1
+	sw t5, 0(t6)
 	addi t0, t0, 1
 	jal x0, loop
 exit:

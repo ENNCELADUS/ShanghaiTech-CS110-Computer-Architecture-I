@@ -25,15 +25,13 @@ main:
 	la t1, source
 	la t2, dest
 loop:
-	slli t3, t0, 2
+	slli t3, t0, 3
 	add t4, t1, t3
 	lw t5, 0(t4)
 	beq t5, x0, exit
 	add t6, t2, t3
+    slli t5, t5, 1 # value*2
 	sw t5, 0(t6)
-	addi t0, t0, 1
-	jal x0, loop
-next:
 	addi t0, t0, 1
 	jal x0, loop
 exit:
