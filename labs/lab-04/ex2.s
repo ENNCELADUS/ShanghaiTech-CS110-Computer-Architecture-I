@@ -49,4 +49,14 @@ main:
 # FIXME - # YOUR CODE HERE #
 # Hint - Venus supports RV64M. You can use ``rem''.
 greatest_common_divider:
+    beq a1, x0, gcd_end
+    addi sp, sp, -16
+    sw ra, 12(sp)
+    rem t0, a0, a1
+    mv a0, a1
+    mv a1, t0
+    jal ra, greatest_common_divider
+    lw ra, 12(sp)
+    addi sp, sp, 16
+gcd_end:
 	ret
