@@ -2,12 +2,10 @@
 
 ## Exercise 1
 
-### 问答
-
 1. `simple_fn`、`naive_mod` 和 `mul_arr` 中，被 Venus calling convention checker 报出的错误分别是什么原因？
 
 - `simple_fn`：原来的代码里用了 `addi a0, t0, 2025`，但此时 `t0` 还没有被初始化，所以 Venus 会报 `unset register`。而且这条指令本身也是多余的，因为这个函数只需要返回 `2025`。
-- `naive_mod`：这个函数修改了 `s0`，但是没有在进入函数时保存、退出函数时恢复。`s0` 属于 saved register，是 callee-saved，不能直接改了就返回。
+- `naive_mod`：这个函数修改了 `s0`，但是没有在进入函数时保存、退出函数时恢复。
 - `mul_arr`：这个函数修改了 `s0` 和 `s1`，但一开始没有保存它们；另外它还调用了 `helper_fn`，所以凡是调用后还要继续使用的值，都必须按 calling convention 正确保存。
 
 2. 在 RISC-V 中，函数调用是通过跳转并把返回地址写到 `ra` 里完成的。那么 calling convention 是否也适用于跳到 `naive_mod_loop` 或 `naive_mod_end` 这样的 label？
