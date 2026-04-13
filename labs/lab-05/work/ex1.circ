@@ -117,25 +117,23 @@ end type_architecture;
     <a name="appearance" val="logisim_evolution"/>
     <a name="circuit" val="main"/>
     <a name="simulationFrequency" val="1.0"/>
-    <comp lib="0" loc="(100,140)" name="Pin">
-      <a name="appearance" val="classic"/>
+    <comp lib="0" loc="(150,140)" name="Pin">
+      <a name="appearance" val="NewPins"/>
       <a name="label" val="A"/>
     </comp>
-    <comp lib="0" loc="(100,180)" name="Pin">
-      <a name="appearance" val="classic"/>
+    <comp lib="0" loc="(150,180)" name="Pin">
+      <a name="appearance" val="NewPins"/>
       <a name="label" val="B"/>
     </comp>
-    <comp lib="1" loc="(250,160)" name="AND Gate">
-      <a name="inputs" val="2"/>
-    </comp>
-    <comp lib="0" loc="(320,160)" name="Pin">
-      <a name="appearance" val="classic"/>
+    <comp lib="0" loc="(280,160)" name="Pin">
+      <a name="appearance" val="NewPins"/>
       <a name="facing" val="west"/>
       <a name="label" val="RESULT"/>
       <a name="type" val="output"/>
     </comp>
-    <wire from="(100,140)" to="(200,140)"/>
-    <wire from="(100,180)" to="(200,180)"/>
-    <wire from="(250,160)" to="(320,160)"/>
+    <comp lib="1" loc="(250,160)" name="AND Gate"/>
+    <wire from="(150,140)" to="(200,140)"/>
+    <wire from="(150,180)" to="(200,180)"/>
+    <wire from="(250,160)" to="(280,160)"/>
   </circuit>
 </project>
