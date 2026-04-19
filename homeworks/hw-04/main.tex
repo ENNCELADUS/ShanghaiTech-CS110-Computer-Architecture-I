@@ -1,0 +1,400 @@
+\documentclass[a4paper]{article}
+\usepackage{student}
+
+% Metadata
+\date{\today}
+\setmodule{CS110: Computer Architecture}
+\setterm{Spring, 2026}
+
+%-------------------------------%
+% Other details
+% TODO: Fill these
+%-------------------------------%
+\title{Assignment 4: Digital circuit}
+\setmembername{Anrui Wang}  % Fill student name
+\setmemberuid{2023533015}  % Fill  student id
+
+%-------------------------------%
+% Add / Delete commands and packages
+% TODO: Add / Delete here as you need
+%-------------------------------%
+\usepackage{amsmath,amssymb,bm}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.gates.logic.US}
+
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{\top}
+
+\newcommand{\expdist}[2]{%
+        \normalfont{\textsc{Exp}}(#1, #2)%
+    }
+\newcommand{\expparam}{\bm \lambda}
+\newcommand{\Expparam}{\bm \Lambda}
+\newcommand{\natparam}{\bm \eta}
+\newcommand{\Natparam}{\bm H}
+\newcommand{\sufstat}{\bm u}
+
+% Main document
+\begin{document}
+    % Add header
+    \header{}
+\textcolor{red}{\textbf{Attention: }}
+\textbf{Make sure use \LaTeX \space to complete your work and submit a pdf file. You can use any tool, such as Logisim, Visio, Draw.io, PowerPoint, etc., to create diagrams. However, handwritten or hand-drawn content is not acceptable.}
+
+\section{Combinational logic}
+The circuit shown in Figure.~\ref{fig:Q1_circuit} is a three-input priority circuit. Answer the following questions. \\
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{combinatorial_logic.pdf}
+    \caption{A 3-input priority circuit}
+    \label{fig:Q1_circuit}
+\end{figure}
+
+(a) Draw the truth table of this circuit in the following table.\textbf{[7 pt]}
+
+(b) Write the simplified logic expressions for $P0$ and $P1$ in a Sum of Product format. \textbf{[8 pt]}
+
+(c) Based on the circuit in Figure.~\ref{fig:Q1_circuit}, a fourth input signal $D$ is introduced, and the outputs are modified to $Y_2, Y_1,$ and $Y_0$. The priority hierarchy is defined as $A > B > C > D$. The behavior of the system is specified as follows:
+
+When $A = B = C = D = 0$, the outputs are $Y_2 = 1, Y_1 = 0, Y_0 = 0$. 
+
+When at least one of $\{A, B, C\}$ is non-zero, regardless of the value of D, $Y_2 = 0$, and the outputs $(Y_1, Y_0)$ match the behavior of the truth table for $(P_1, P_0)$ in part (a). 
+
+When $A = B = C = 0$ and $D = 1$, the outputs are $Y_2 = 0, Y_1 = 1, Y_0 = 1$. 
+
+Assuming the circuit in Figure 1 is treated as a primitive component (sub-module), derive the combinational logic expressions for $Y_2, Y_1,$ and $Y_0$ in terms of $D, P_1,$ and $P_0$ in a Sum of Product form. \textbf{[9 pt]}
+
+(d) If modifications are permitted to the internal logic of the circuit in Figure.~\ref{fig:Q1_circuit}, write the Boolean expressions for the outputs $Y_2, Y_1,$ and $Y_0$ in terms of the primary inputs $A, B, C,$ and $D$ \textbf{[8 pt]}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{component.pdf}
+    \caption{A 3-input priority component diagram}
+    \label{fig:Q1_comparator_1}
+\end{figure}
+
+
+
+\begin{answer}[Question 1]
+    From the given circuit,
+    \[
+        P_1=\overline{A+B}.
+    \]
+    The lower-left gate gives
+    \[
+        \overline{B+\overline{C}}=\overline{B}\,C.
+    \]
+    Hence
+    \[
+        P_0=\overline{A+\overline{B}C}.
+    \]
+
+    (a) Do not modify the given values in the truth table.\\
+    \begin{center}
+        \begin{tabular}{ |c|c|c||c|c| } 
+         \hline
+         A & B & C & P1 & P0 \\ 
+         \hline
+         0 & 0 & 0 & 1 & 1 \\ 
+         \hline
+         0 & 0 & 1 & 1 & 0 \\ 
+         \hline
+         0 & 1 & 0 & 0 & 1 \\
+         \hline
+         0 & 1 & 1 & 0 & 1 \\
+         \hline
+         1 & 0 & 0 & 0 & 0 \\
+         \hline
+         1 & 0 & 1 & 0 & 0 \\
+         \hline
+         1 & 1 & 0 & 0 & 0 \\
+         \hline
+         1 & 1 & 1 & 0 & 0 \\
+         \hline
+        \end{tabular}
+    \end{center}
+
+    (b) In Sum of Product form,
+    \begin{align*}
+        P_1 &= \overline{A+B}=\overline{A}\,\overline{B}, \\
+        P_0 &= \overline{A+\overline{B}C}
+             = \overline{A}(B+\overline{C})
+             = \overline{A}B+\overline{A}\,\overline{C}.
+    \end{align*}
+
+    (c) Since \(P_1=P_0=1\) exactly when \(A=B=C=0\), we obtain
+    \begin{align*}
+        Y_2 &= P_1P_0\overline{D}, \\
+        Y_1 &= P_1\overline{P_0}+P_1D, \\
+        Y_0 &= \overline{P_1}P_0+DP_0.
+    \end{align*}
+
+    Explanation:
+    \begin{itemize}
+        \item If at least one of \(A,B,C\) is 1, then \(Y_2=0\) and \((Y_1,Y_0)=(P_1,P_0)\).
+        \item If \(A=B=C=D=0\), then \((Y_2,Y_1,Y_0)=(1,0,0)\).
+        \item If \(A=B=C=0\) and \(D=1\), then \((Y_2,Y_1,Y_0)=(0,1,1)\).
+    \end{itemize}
+
+    (d) Rewriting the outputs directly in terms of \(A,B,C,D\),
+    \begin{align*}
+        Y_2 &= \overline{A}\,\overline{B}\,\overline{C}\,\overline{D}, \\
+        Y_1 &= \overline{A}\,\overline{B}C+\overline{A}\,\overline{B}\,\overline{C}D, \\
+        Y_0 &= \overline{A}B+\overline{A}\,\overline{B}\,\overline{C}D.
+    \end{align*}
+
+    These correspond to the 4-input priority hierarchy \(A>B>C>D\):
+    \[
+        A \mapsto 000,\quad
+        B \mapsto 001,\quad
+        C \mapsto 010,\quad
+        D \mapsto 011,\quad
+        \text{none} \mapsto 100.
+    \]
+\end{answer}
+
+
+\newpage
+\section{SDS}
+ In the following circuit, NOT gates have a delay of 1ns, AND gates have a delay of 3ns, NAND gates have a delay of 5ns, OR gates have a delay of 3ns, NOR gates have a delay of 2ns. The registers have a clk-to-q delay of 2ns and setup time of 2ns. Assume the inputs
+ come from registers. All the delays refer to propagation delay.\\
+ 
+\begin{figure}[hp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{SDS_plus.pdf}
+    \caption{Circuit Diagram}
+    \label{fig:q2}
+\end{figure}
+
+What is the minimum acceptable clock cycle time for this circuit? What
+clock frequency does it correspond to? (please include enough explanation) \textbf{[18 pt]}
+ 
+\begin{answer}[Question 2]
+    We compute the register-to-register timing constraint
+    \[
+        T_{\mathrm{clk}} \ge t_{\mathrm{clk\to q}} + t_{\mathrm{comb,max}} + t_{\mathrm{setup}}.
+    \]
+    Here,
+    \[
+        t_{\mathrm{clk\to q}} = 2\text{ ns}, \qquad t_{\mathrm{setup}} = 2\text{ ns}.
+    \]
+
+    The relevant paths are:
+    \begin{align*}
+        \text{Path 1: } &A/B\text{ register} \to \text{AND} \to \text{NOR} \to \text{Register} \\
+        &2 + 3 + 2 + 2 = 9\text{ ns} \\[4pt]
+        \text{Path 2: } &A/B\text{ register} \to \text{AND} \to \text{NOR} \to \text{NOR} \to \text{Register} \\
+        &2 + 3 + 2 + 2 + 2 = 11\text{ ns} \\[4pt]
+        \text{Path 3: } &A/B\text{ register} \to \text{AND} \to \text{AND} \to \text{NOR} \to \text{Register} \\
+        &2 + 3 + 3 + 2 + 2 = 12\text{ ns} \\[4pt]
+        \text{Path 4: } &\text{Middle register} \to \text{AND} \to \text{NOR} \to \text{Register} \\
+        &2 + 3 + 2 + 2 = 9\text{ ns} \\[4pt]
+        \text{Path 5: } &\text{Register} \to \text{NAND} \to \text{Register} \\
+        &2 + 5 + 2 = 9\text{ ns}
+    \end{align*}
+
+    Therefore the longest path is Path 3, so the minimum acceptable clock cycle time is
+    \[
+        T_{\min} = 12\text{ ns}.
+    \]
+
+    The corresponding maximum clock frequency is
+    \[
+        f_{\max} = \frac{1}{T_{\min}} = \frac{1}{12\text{ ns}} \approx 83.33\text{ MHz}.
+    \]
+
+    Hence, the minimum acceptable clock cycle time is \(\boxed{12\text{ ns}}\), and it corresponds to a clock frequency of \(\boxed{83.33\text{ MHz}}\).
+
+\end{answer}
+
+
+\newpage
+\section{Finite state machine}
+In this part, you are required to implement a sequence detector. When the detector identifies the specific bit pattern "1011", it outputs a 1. The system processes a bit sequence by taking one bit as input per clock period, moving from left to right.
+
+(Hint: Sequences can overlap, so any input '1' can serve as the start of a sequence; please carefully consider the relationships between states.)
+
+(a) Draw the FSM (Moore machine) for this detector in five states represented by a 3-bit signal $CS_2, CS_1, CS_0$: {000} (start), {001} (`1' detected), {010} (`10' detected), {100} (`101' detected), {101} (`1011' detected).When drawing the state diagram, use the format $CS_2 CS_1 CS_0/\text{output}$ for each state. \textbf{[10 pt]}
+
+(b) Draw the FSM (Mealy machine) for this detector in no more than four states represented by $\{S_0, S_1,S_2, S_3\}$.When drawing the state diagram, use the format ${input}/{output}$ for each state transition.\textbf{[10 pt]}
+
+(c) Fill the truth table for the next-state and output logic based on the Moore FSM. Then Write the logic expressions for $NS2$,$NS1$,$NS0$ and $\text{output}$. \textbf{[20 pt]}
+
+(d) Draw the circuit diagram for the update of CS1 using only AND gate, inverter and a D-flipflop. \textbf{[10 pt]}
+
+(Hint: The diagram for NS1 actually updates the signal CS1)
+\begin{answer}[Question 3]
+        Let the serial input be denoted by \(X\). \\
+        (a)
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=Stealth,
+                shorten >=1pt,
+                semithick,
+                every node/.style={font=\small},
+                state/.style={draw, circle, minimum size=12mm, inner sep=1pt}
+            ]
+                \node[state] (s0) at (0,0) {000/0};
+                \node[state] (s1) at (3,0) {001/0};
+                \node[state] (s2) at (6,0) {010/0};
+                \node[state] (s3) at (9,0) {100/0};
+                \node[state] (s4) at (9,-2.6) {101/1};
+
+                \draw[->] (-1.2,0) -- (s0);
+                \draw[->] (s0) edge[loop above] node{0} (s0);
+                \draw[->] (s0) edge[bend left=20] node[above]{1} (s1);
+
+                \draw[->] (s1) edge[loop above] node{1} (s1);
+                \draw[->] (s1) edge[bend left=20] node[below]{0} (s2);
+
+                \draw[->] (s2) edge[bend left=18] node[above]{1} (s3);
+                \draw[->] (s2) edge[bend left=35] node[below]{0} (s0);
+
+                \draw[->] (s3) edge node[right]{1} (s4);
+                \draw[->] (s3) edge[bend left=25] node[below]{0} (s2);
+
+                \draw[->] (s4) edge[bend left=18] node[right]{0} (s2);
+                \draw[->] (s4) edge[bend left=28] node[below]{1} (s1);
+            \end{tikzpicture}
+            \caption{Moore FSM for detecting 1011}
+        \end{figure}
+
+        (b)
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=Stealth,
+                shorten >=1pt,
+                semithick,
+                every node/.style={font=\small},
+                state/.style={draw, circle, minimum size=12mm, inner sep=1pt}
+            ]
+                \node[state] (m0) at (0,0) {$S_0$};
+                \node[state] (m1) at (3,0) {$S_1$};
+                \node[state] (m2) at (6,0) {$S_2$};
+                \node[state] (m3) at (9,0) {$S_3$};
+
+                \draw[->] (-1.2,0) -- (m0);
+                \draw[->] (m0) edge[loop above] node{0/0} (m0);
+                \draw[->] (m0) edge node[above]{1/0} (m1);
+
+                \draw[->] (m1) edge[loop above] node{1/0} (m1);
+                \draw[->] (m1) edge node[above]{0/0} (m2);
+
+                \draw[->] (m2) edge node[above]{1/0} (m3);
+                \draw[->] (m2) edge[bend left=35] node[below]{0/0} (m0);
+
+                \draw[->] (m3) edge node[below]{0/0} (m2);
+                \draw[->] (m3) edge[bend left=35] node[above]{1/1} (m1);
+            \end{tikzpicture}
+            \caption{Mealy FSM for detecting 1011}
+        \end{figure}
+
+        (c) Do not modify the given values in the truth table.\\
+        \begin{center}
+            \begin{tabular}{ |c|c|c|c||c|c|c|c| } 
+             \hline
+             CS[2] & CS[1] & CS[0] & input & NS[2] & NS[1] & NS[0] & output \\ 
+             \hline
+             0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\ 
+             \hline
+             0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\ 
+             \hline
+             0 & 0 & 1 & 1 & 0 & 0 & 1 & 0 \\ 
+             \hline
+             0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 \\ 
+             \hline
+             0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 
+             \hline
+             1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 \\ 
+             \hline
+             1 & 0 & 1 & 0 & 0 & 1 & 0 & 1 \\ 
+             \hline
+             1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 
+             \hline
+             1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             1 & 1 & 0 & 1 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\ 
+             \hline
+             1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\ 
+             \hline
+            \end{tabular}
+        \end{center}
+
+        Therefore, the logic expressions are
+        \begin{align*}
+            NS_2 &= \overline{CS_2}\,CS_1\,\overline{CS_0}\,X + CS_2\,\overline{CS_1}\,\overline{CS_0}\,X, \\
+            NS_1 &= \overline{X}\,\overline{CS_1}\,CS_0 + \overline{X}\,\overline{CS_1}\,CS_2, \\
+            NS_0 &= X\,\overline{CS_1}, \\
+            \text{output} &= CS_2\,\overline{CS_1}\,CS_0.
+        \end{align*}
+
+        (d) Since \(CS_1\) is updated by the D-flipflop, we connect
+        \[
+            D = NS_1 = \overline{X}\,\overline{CS_1}\,(CS_2 + CS_0)
+              = \overline{X}\,\overline{CS_1}\,\overline{\overline{CS_2}\cdot \overline{CS_0}}.
+        \]
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[
+                >=Stealth,
+                thick,
+                every node/.style={font=\small}
+            ]
+                \node[not gate US, draw] (notx) at (1.5,4.2) {};
+                \node[not gate US, draw] (notcsone) at (1.5,3.0) {};
+                \node[not gate US, draw] (notcstwo) at (1.5,1.8) {};
+                \node[not gate US, draw] (notcszero) at (1.5,0.6) {};
+
+                \node[and gate US, draw, logic gate inputs=nn] (andleft) at (4.2,3.6) {};
+                \node[and gate US, draw, logic gate inputs=nn] (andor) at (4.2,1.2) {};
+                \node[not gate US, draw] (deMorgan) at (6.3,1.2) {};
+                \node[and gate US, draw, logic gate inputs=nn] (andfinal) at (8.3,2.5) {};
+
+                \node[draw, minimum width=1.7cm, minimum height=2.2cm] (dff) at (11.0,2.5) {};
+                \node at ($(dff.center)+(0,0.35)$) {D-FF};
+                \node at ($(dff.center)+(-0.55,0.65)$) {$D$};
+                \node at ($(dff.center)+(0.55,0.65)$) {$Q$};
+
+                \draw (0,4.2) node[left] {$X$} -- (notx.input);
+                \draw (0,3.0) node[left] {$CS_1$} -- (notcsone.input);
+                \draw (0,1.8) node[left] {$CS_2$} -- (notcstwo.input);
+                \draw (0,0.6) node[left] {$CS_0$} -- (notcszero.input);
+
+                \draw (notx.output) -- ++(0.5,0) |- (andleft.input 1);
+                \draw (notcsone.output) -- ++(0.5,0) |- (andleft.input 2);
+
+                \draw (notcstwo.output) -- ++(0.5,0) |- (andor.input 1);
+                \draw (notcszero.output) -- ++(0.5,0) |- (andor.input 2);
+
+                \draw (andor.output) -- (deMorgan.input);
+                \draw (andleft.output) -- ++(0.6,0) |- (andfinal.input 1);
+                \draw (deMorgan.output) -- ++(0.5,0) |- (andfinal.input 2);
+
+                \draw (andfinal.output) -- ++(0.7,0) node[midway, above] {$NS_1$} -- (dff.west);
+                \draw (dff.east) -- ++(1.3,0) node[right] {$CS_1$};
+                \draw ($(dff.south)+(0,-0.8)$) node[below] {CLK} -- (dff.south);
+            \end{tikzpicture}
+            \caption{Update circuit for \(CS_1\)}
+        \end{figure}
+\end{answer}
+
+\end{document}

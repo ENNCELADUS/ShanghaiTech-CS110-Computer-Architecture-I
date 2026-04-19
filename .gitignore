@@ -14,6 +14,19 @@ dist/
 build/
 *.o
 
+# LaTeX cache / build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
 # Local archives or downloaded course artifacts
 *.zip
 *.tar
