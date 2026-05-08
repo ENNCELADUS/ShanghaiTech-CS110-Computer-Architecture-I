@@ -1,6 +1,1 @@
-# Project 1.2
-
-- Status: not started
-- Course track: CS110P
-- Weight: 17%
-- Source links: see `course/links.md`
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/_34z8qAL)
