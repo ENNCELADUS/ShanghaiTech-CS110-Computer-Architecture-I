@@ -1,0 +1,4 @@
+interface:
+  display_name: "CS110 Exam Analysis"
+  short_description: "Analyze CS110 exam scope and slide links"
+  default_prompt: "Use $cs110-exam-analysis to summarize a CS110 exam PDF into a Chinese Markdown exam-scope guide with slide links."
