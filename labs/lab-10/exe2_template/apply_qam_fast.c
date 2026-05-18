@@ -18,12 +18,10 @@
 typedef struct QAMRecord
 {
     float rx_i;
-    uint8_t channel_trace[64];
-    float inv_gain;
-    uint8_t eq_scratch[64];
     float rx_q;
-    uint8_t pilot_history[64];
+    float inv_gain;
     float row_bias;
+    uint8_t state;
 } QAMRecord;
 
 static void load_receiver_records_row_major(ReceivedGrid input, QAMRecord *grid,
@@ -37,27 +35,24 @@ static void load_receiver_records_row_major(ReceivedGrid input, QAMRecord *grid,
             size_t idx = row_base + c;
             uint8_t state = symbol_state[idx];
             grid[idx].rx_i = input.rx_i[idx];
-            grid[idx].inv_gain = input.inv_gain_by_col[c];
             grid[idx].rx_q = input.rx_q[idx];
+            grid[idx].inv_gain = input.inv_gain_by_col[c];
             grid[idx].row_bias = input.row_bias_by_row[r];
-            grid[idx].channel_trace[c & 0x3Fu] = (uint8_t)(state & 0x3u);
-            grid[idx].eq_scratch[r & 0x3Fu] = (uint8_t)((state >> 2) & 0x1u);
-            grid[idx].pilot_history[(r + c) & 0x3Fu] = (uint8_t)((state >> 3) & 0x1u);
+            grid[idx].state = state;
         }
     }
 }
 
-static void demodulate_col_major(QAMRecord *grid, U8Grid rx, uint8_t *symbol_state)
+static void demodulate_row_major(QAMRecord *grid, U8Grid rx, uint8_t *symbol_state)
 {
-    for (unsigned int c = 0; c < rx.cols; c++)
+    for (unsigned int r = 0; r < rx.rows; r++)
     {
-        for (unsigned int r = 0; r < rx.rows; r++)
+        size_t row_base = (size_t)r * rx.cols;
+        for (unsigned int c = 0; c < rx.cols; c++)
         {
-            size_t idx = (size_t)r * rx.cols + c;
-            uint8_t state = (uint8_t)(grid[idx].channel_trace[c & 0x3Fu] & 0x3u);
+            size_t idx = row_base + c;
+            uint8_t state = (uint8_t)(grid[idx].state & 0x0Fu);
             uint8_t symbol;
-            state |= (uint8_t)((grid[idx].eq_scratch[r & 0x3Fu] & 0x1u) << 2);
-            state |= (uint8_t)((grid[idx].pilot_history[(r + c) & 0x3Fu] & 0x1u) << 3);
             float eq_i = (grid[idx].rx_i - grid[idx].row_bias) * grid[idx].inv_gain;
             float eq_q = (grid[idx].rx_q + grid[idx].row_bias) * grid[idx].inv_gain;
             uint8_t i_bits = quantize_axis(eq_i);
@@ -86,7 +81,7 @@ U8Grid run_qam_pipeline(U8Grid tx, const float i_lut[16], const float q_lut[16],
     for (unsigned int rep = 0; rep < rep_count; rep++)
     {
         load_receiver_records_row_major(input, grid, symbol_state);
-        demodulate_col_major(grid, rx, symbol_state);
+        demodulate_row_major(grid, rx, symbol_state);
     }
     gettimeofday(&stop_time, NULL);
     timersub(&stop_time, &start_time, &elapsed_time);
