@@ -16,6 +16,10 @@
 - Lab 1 page: <https://faculty.sist.shanghaitech.edu.cn/liust/courses/labs/Lab1.html>
 - Week 1 discussion recording: <https://elrc.shanghaitech.edu.cn/learn/live/activity/69a8d2283a7fc7dccbbe57f8>
 
+## Additional project links used locally
+
+- Project 2.2 page: <https://faculty.sist.shanghaitech.edu.cn/liust/courses/projects/project-2.2/index.html>
+
 ## Notes
 
 - Use this file as the canonical URL registry for the repo.
