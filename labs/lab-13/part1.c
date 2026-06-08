@@ -25,21 +25,24 @@ static void naive_clip_signal(const float *a, float *c, size_t len) {
 
 static void simd_clip_signal(const float *a, float *c, size_t len) {
 #if LAB13_USE_X86_SIMD
-    // (void) casts suppress "unused parameter" warnings until you write the loop body.
-    // Once you use `a` and `c` below, you may remove these lines.
-    (void)a; (void)c;
     size_t i = 0;
 
-    // TODO: Initialize loop max/min constants using _mm_set1_ps
+    __m128 max_vec = _mm_set1_ps(CLIP_MAX);
+    __m128 min_vec = _mm_set1_ps(CLIP_MIN);
 
-    // TODO: Write the SIMD loop for clipping the signal (4 floats at a time)
     for (; i + 4 <= len; i += 4) {
-
+        __m128 values = _mm_loadu_ps(&a[i]);
+        values = _mm_min_ps(values, max_vec);
+        values = _mm_max_ps(values, min_vec);
+        _mm_storeu_ps(&c[i], values);
     }
 
-    // TODO: Handle tail/fringe elements (the last len % 4 elements)
-    // Hint: fall back to scalar processing for the remaining indices i..len-1
-
+    for (; i < len; ++i) {
+        float val = a[i];
+        if (val > CLIP_MAX) val = CLIP_MAX;
+        if (val < CLIP_MIN) val = CLIP_MIN;
+        c[i] = val;
+    }
 #else
     naive_clip_signal(a, c, len);
 #endif

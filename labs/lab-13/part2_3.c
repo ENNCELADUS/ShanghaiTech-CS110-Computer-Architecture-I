@@ -32,9 +32,22 @@ static void naive_mimo(const float *sig_in, const float *matrix, float *sig_out,
 
 static void loop_unroll_simd_mimo(const float *sig_in, const float *matrix, float *sig_out, int n) {
 #if LAB13_USE_X86_SIMD
-    (void)sig_in; (void)matrix; (void)sig_out;
+    __m128 row0 = _mm_loadu_ps(&matrix[0]);
+    __m128 row1 = _mm_loadu_ps(&matrix[4]);
+    __m128 row2 = _mm_loadu_ps(&matrix[8]);
+    __m128 row3 = _mm_loadu_ps(&matrix[12]);
+
     for (int i = 0; i < n; ++i) {
-        // TODO: Implement SIMD loop unrolling for 4-Antenna Matrix Projection Pipeline
+        const float *in = &sig_in[i * 4];
+        __m128 acc0 = _mm_mul_ps(_mm_set1_ps(in[0]), row0);
+        __m128 acc1 = _mm_mul_ps(_mm_set1_ps(in[1]), row1);
+        __m128 acc2 = _mm_mul_ps(_mm_set1_ps(in[2]), row2);
+        __m128 acc3 = _mm_mul_ps(_mm_set1_ps(in[3]), row3);
+
+        __m128 sum01 = _mm_add_ps(acc0, acc1);
+        __m128 sum23 = _mm_add_ps(acc2, acc3);
+        __m128 out = _mm_add_ps(sum01, sum23);
+        _mm_storeu_ps(&sig_out[i * 4], out);
     }
 #else
     naive_mimo(sig_in, matrix, sig_out, n);
