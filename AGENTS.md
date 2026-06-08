@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a CS110 workspace organized by course activity rather than by a single application. Top-level folders include `course/`, `lectures/`, `discussions/`, `labs/`, `homeworks/`, `projects/`, `notes/`, and `resources/`. Most task folders follow the same pattern: `README.md` for status and links, `materials/` for course handouts, `work/` for active files, `submission/` for hand-in artifacts, and `notes.md` for local observations. Keep official-course reference content in `course/`; put personal work in the matching task directory instead.
+This repository is a CS110 workspace organized by course activity rather than by a single application. Top-level folders include `course/`, `lectures/`, `discussions/`, `labs/`, `homeworks/`, `projects/`, `notes/`, and `resources/`. Each task folder should have a basic `README.md` for status, source links, and verification notes. Extra `materials/`, `work/`, `submission/`, or `notes.md` files are optional and should be created only when the task needs them. Keep official-course reference content in `course/`; put personal work in the matching task directory instead.
 
 ## Build, Test, and Development Commands
 
@@ -20,7 +20,7 @@ Follow the existing naming scheme: `hw-01`, `lab-02`, `project-2-1`, `week-02-c-
 
 ## Testing Guidelines
 
-Testing is task-specific. For C exercises, treat a clean compile under the provided warning flags as the minimum bar, then run the produced binary locally. Place code under the relevant `work/` directory and reserve `submission/` for finalized deliverables. If a task has no automated tests, document manual verification steps in its `README.md` or `notes.md`.
+Testing is task-specific. For C exercises, treat a clean compile under the provided warning flags as the minimum bar, then run the produced binary locally. Place code under the relevant task folder, using `work/` only when it helps keep active files organized, and reserve `submission/` for finalized deliverables when needed. If a task has no automated tests, document manual verification steps in its `README.md`.
 
 ## Commit & Pull Request Guidelines
 
