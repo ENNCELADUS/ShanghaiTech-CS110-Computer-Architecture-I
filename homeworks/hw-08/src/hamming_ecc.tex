@@ -1,0 +1,73 @@
+% src/hamming_ecc.tex
+
+\question[28] \textbf{ECC [28 points]}
+
+\textbf{Given:}
+
+\begin{itemize}
+    \item Data bits (8-bit): $d_1 d_2 d_3 d_4 d_5 d_6 d_7 d_8 = 0 \ 1 \ 1 \ 0 \ 0 \ 1 \ 0 \ 1$
+    \item Parity bit insertion positions: all powers of 2 (bits 1, 2, 4, 8)
+    \item Parity rule: \textbf{even parity} (each parity bit is set so that the total number of 1's in its coverage, including itself, is even)
+    \item Total codeword length (don't consider the extended bit covering all bits.): 12 bits (8 data bits + 4 parity bits)
+\end{itemize}
+
+\textbf{Tasks:}
+
+\begin{enumerate}
+    \item \textbf{Insert parity bits:} Write the 12-bit codeword.
+Fill in the value of each bit and mark each position as Parity (P) or Data (D) yourself. [8 points]
+
+\begin{center}
+\begin{tabular}{c|cccccccccccc}
+Bit position & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline
+Value &  &  &  &  &  &  &  &  &  &  &  &  \\
+Type (mark P/D) &  &  &  &  &  &  &  &  &  &  &  &  \\
+\end{tabular}
+\end{center}
+    
+    \item \textbf{Complete the ECC coverage table:} For each parity bit, mark which bits it covers (use ``$\checkmark$'' to indicate coverage).
+
+\begin{center}
+\begin{tabular}{c|cccccccccccc}
+Bit Position & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline
+p1 covers &  &  &  &  &  &  &  &  &  &  &  &  \\
+p2 covers &  &  &  &  &  &  &  &  &  &  &  &  \\
+p4 covers &  &  &  &  &  &  &  &  &  &  &  &  \\
+p8 covers &  &  &  &  &  &  &  &  &  &  &  &  \\
+\end{tabular}
+\end{center}
+
+    \item \textbf{Single-bit error detection and correction:} Suppose the received codeword is:
+\[
+1 \ 0 \ 0 \ 1 \ 1 \ 1 \ 0 \ 0 \ 0 \ 1 \ 1 \ 1
+\]
+Fill in the Result column: use ``$\checkmark$'' if the parity check passes, or "X" if the parity check detects an error. 
+After detecting the error, correct the codeword and write the corrected value.
+
+\begin{center}
+\begin{tabular}{c|c}
+Bit check & Result \\ \hline
+Bit 1 check &  \\
+Bit 2 check &  \\
+Bit 4 check &  \\
+Bit 8 check &  \\
+\end{tabular}
+\end{center}
+
+\item \textbf{Double-bit error:} Suppose a double-bit error occurs:
+\[
+1 \ 0 \ 1 \ 1 \ 1 \ 1 \ 0 \ 0 \ 0 \ 1 \ 1 \ 1
+\]
+Fill in the Result column: use ``$\checkmark$'' if the parity check passes, or "X" if the parity check detects an error. Can we determine which bit(s) are wrong? Briefly explain your answer.
+
+\begin{center}
+\begin{tabular}{c|c}
+Bit check & Result \\ \hline
+Bit 1 check &  \\
+Bit 2 check &  \\
+Bit 4 check &  \\
+Bit 8 check &  \\
+\end{tabular}
+\end{center}
+
+\end{enumerate}
