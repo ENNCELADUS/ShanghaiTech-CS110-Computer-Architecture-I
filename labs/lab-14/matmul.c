@@ -2,6 +2,7 @@
 #include <omp.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define MATRIX_SIZE 1024
 #define EPSILON 1e-8
@@ -64,10 +65,53 @@ void matmul_serial(double *a, double *b, double *c) {
 }
 
 // Task 1
-void matmul_omp_slices(double *a, double *b, double *c) {}
+void matmul_omp_slices(double *a, double *b, double *c) {
+#pragma omp parallel
+  {
+    int thread_id = omp_get_thread_num();
+    int num_threads = omp_get_num_threads();
+    double row[MATRIX_SIZE];
+
+    for (int i = thread_id; i < MATRIX_SIZE; i += num_threads) {
+      for (int j = 0; j < MATRIX_SIZE; j++) {
+        double sum = 0.0;
+        for (int k = 0; k < MATRIX_SIZE; k++) {
+          sum += a[i * MATRIX_SIZE + k] * b[k * MATRIX_SIZE + j];
+        }
+        row[j] = sum;
+      }
+      memcpy(c + i * MATRIX_SIZE, row, MATRIX_SIZE * sizeof(double));
+    }
+  }
+}
 
 // Task 2
-void matmul_omp_chunks(double *a, double *b, double *c) {}
+void matmul_omp_chunks(double *a, double *b, double *c) {
+#pragma omp parallel
+  {
+    int thread_id = omp_get_thread_num();
+    int num_threads = omp_get_num_threads();
+    int chunk_size = (MATRIX_SIZE + num_threads - 1) / num_threads;
+    int start = thread_id * chunk_size;
+    int end = start + chunk_size;
+    double row[MATRIX_SIZE];
+
+    if (end > MATRIX_SIZE) {
+      end = MATRIX_SIZE;
+    }
+
+    for (int i = start; i < end; i++) {
+      for (int j = 0; j < MATRIX_SIZE; j++) {
+        double sum = 0.0;
+        for (int k = 0; k < MATRIX_SIZE; k++) {
+          sum += a[i * MATRIX_SIZE + k] * b[k * MATRIX_SIZE + j];
+        }
+        row[j] = sum;
+      }
+      memcpy(c + i * MATRIX_SIZE, row, MATRIX_SIZE * sizeof(double));
+    }
+  }
+}
 
 int main() {
   double *a = (double *)malloc(MATRIX_SIZE * MATRIX_SIZE * sizeof(double));

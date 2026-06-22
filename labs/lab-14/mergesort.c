@@ -77,27 +77,32 @@ void merge_sort_serial(int *arr) {
 
 // Your task
 void merge_sort_omp_tasks_recursive(int *arr, int left, int right) {
-  // Part 2:
-  // For small array, just call the serial version to avoid creating too many
-  // tasks.
+  if (right - left + 1 <= CUT_OFF) {
+    merge_sort_serial_recursive(arr, left, right);
+    return;
+  }
 
-  // Part 3:
-  // Start two sort tasks to sort two subarrays by using `#pragma omp task`,
-  // "wait" until they are sorted, and then merge them. i.e., you should use
-  // `#pragma omp taskwait` before `merge`.
-  // What if we do not wait for child tasks? Try it out.
-  // You can also try `#pragma omp barrier` and think why it does not work.
+  if (left < right) {
+    int mid = left + (right - left) / 2;
+
+#pragma omp task shared(arr) firstprivate(left, mid)
+    merge_sort_omp_tasks_recursive(arr, left, mid);
+
+#pragma omp task shared(arr) firstprivate(mid, right)
+    merge_sort_omp_tasks_recursive(arr, mid + 1, right);
+
+#pragma omp taskwait
+    merge(arr, left, mid, right);
+  }
 }
 
 // Your task
 void merge_sort_omp_tasks(int *arr) {
-  // Part 1:
-  // Create a parallel region. In the parallel region, use ONLY ONE thread to
-  // start the first sort process. For that thread, directly call (or create a
-  // task of) `merge_sort_omp_tasks_recursive` is applicable. That thread, by
-  // default, will be blocked until the overall sort finished. To get it
-  // involved with recursive sort, you can add `nowait` clause after the
-  // directive.
+#pragma omp parallel
+  {
+#pragma omp single nowait
+    merge_sort_omp_tasks_recursive(arr, 0, ARRAY_SIZE - 1);
+  }
 }
 
 int main() {
