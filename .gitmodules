@@ -1,3 +1,6 @@
 [submodule "projects/project-2-2"]
 	path = projects/project-2-2
 	url = git@github.com:shanghaitech-cs110-26sp/project-2-2-spinal-ENNCELADUS.git
+[submodule "projects/project-3"]
+	path = projects/project-3
+	url = https://github.com/shanghaitech-cs110-26sp/project-3-ENNCELADUS.git
