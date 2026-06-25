@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2025 CS110 Final Exam</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="assets/2025exam_print.css" />
+</head>
+<body>
+<h3 id="1-first-task-1-point">1. First Task (1 point)</h3>
+<p>Fill in your name and do write your answers on the answer sheets.</p>
+<ol type="1">
+<li>Fill in your name and email at the top of every page (without
+<code>@shanghaitech.edu.cn</code>) so write your name in total 21
+times.</li>
+</ol>
+<h3 id="2-true-or-false-26-points">2. True or False (26 points)</h3>
+<p>Please determine if each of following statements is True or
+False.</p>
+<p>(a) In a load-store instruction set architecture (ISA) like RISC-V,
+arithmetic instructions (e.g., <code>add</code>, <code>sub</code>, etc.)
+would not go through the memory-access stage of the classic five
+pipeline stages, i.e., instruction fetch/instruction
+decode/execute/memory access/write back.</p>
+<p>(b) Compared to the strategy of handling I/O requests through
+interrupts, the polling strategy does not cause a context switch.</p>
+<p>(c) An exception is an event that breaks the normal flow of
+instruction execution, such as a conditional branch.</p>
+<p>(d) The increase of program counter (PC), e.g.,
+<code>PC &lt;- PC + 4</code>, may subsequently cause a TLB miss and a
+cache miss.</p>
+<p>(e) For a two-level CPU cache (i.e., L1 and L2), we cannot make a
+4-way set-associative L2 cache be inclusive of a direct-mapped L1 data
+cache, because a cache block evicted from L2 cache may not be present in
+the L1 data cache.</p>
+<p>(f) For a two-way superscalar processor, the throughput measured in
+instructions per clock cycle (IPC) is generally below 2 due to the
+dependencies between concurrently-fetched instructions.</p>
+<p>(g) Routing is very important in FPGA, because an efficient routing
+algorithm will greatly reduce both computations and wire
+connections.</p>
+<p>(h) Although the direct memory access (DMA) relieves CPU from
+processing bulk I/Os, it may compete with CPU on memory operations.</p>
+<p>(i) The Map/Reduce programming model is a data-parallel programming
+model for processing large datasets, and the underlying runtime system
+of it needs to schedule inter-machine communications to make efficient
+use of the networks across large-scale clusters of machines.</p>
+<p>(j) Loop unrolling is likely to reduce the pipeline stalls because it
+can reduce control hazards but demand sufficient registers.</p>
+<p>(k) Load-reserved and store-conditional make a pair of instructions
+achieve effective atomicity, such that a joint use of them on a
+particular variable is able to detect any load/store operations on the
+variable done by any other threads running on any processor.</p>
+<p>(l) For a 2-way set-associative CPU cache, FIFO (first-in-first-out)
+replacement policy is equivalent to the LRU (least-recently-used)
+replacement policy.</p>
+<p>(m) One important assumption in employing RAID techniques is the
+independence of disk failures among multiple disk drives of a disk
+array.</p>
+<div class="page-break"></div>
+
+<h3 id="3-cluster-and-multi-threading-9-points">3. Cluster and
+Multi-threading (9 points)</h3>
+<p>Our friend Li Hua recently bought 25 machines that share the same
+hardware and software configurations. In each machine, there are two CPU
+cores and four solid-state drives (SSDs).</p>
+<p>(a) If Li Hua intends to achieve an annualized failure rate of no
+greater than 4.0%, what is the minimal mean time to failure (MTTF,
+measured in units of hour) for these SSDs? Use the year 2025 for
+calculation and explanation. (2 points)</p>
+<p>(b) Now Li Hua wants to run the following pseudo-code program on one
+of these machines. Initially, the variable <code>lock</code> holds zero
+(<code>0x0</code>) while the other variable <code>val</code> holds
+<code>0x033</code>. Assume that <code>val</code> and <code>lock</code>
+are placed in the same cache line.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode asm"><code class="sourceCode fasm"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>// The register x0 is always holding zero</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>// The register x1 holds the address of <span class="st">&#39;lock&#39;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>// The register x2 holds the address of <span class="st">&#39;val&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>li x4<span class="op">,</span> <span class="dv">1</span>                         <span class="op">//</span> put <span class="dv">1</span> into register x4</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">retry:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  amoswap<span class="op">.</span>w<span class="op">.</span>aq x4<span class="op">,</span> x4<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>x1<span class="op">)</span>     <span class="op">//</span> atomic swap between x4 <span class="op">and</span> lock</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  bne x4<span class="op">,</span> x0<span class="op">,</span> retry              <span class="op">//</span> if x4 <span class="op">!=</span> x0<span class="op">,</span> goto retry</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  lw x3<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>x2<span class="op">)</span>                   <span class="op">//</span> load the value of val into register x3</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  addi x3<span class="op">,</span> x3<span class="op">,</span> <span class="bn">0x100</span>             <span class="op">//</span> x3 <span class="op">+</span> <span class="bn">0x100</span> <span class="op">--&gt;</span> x3</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  sw x3<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>x2<span class="op">)</span>                   <span class="op">//</span> store x3 into val</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  amoswap<span class="op">.</span>w<span class="op">.</span>rl x0<span class="op">,</span> x0<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>x1<span class="op">)</span></span></code></pre></div>
+<p>(i) Li Hua has two threads that run this program on two CPU cores
+concurrently. Could she get the <code>val</code> to be
+<code>0x233</code> in the end? May any data race occur? Please explain
+your answer. (3 points)</p>
+<p>(ii) When Li Hua is concurrently running two threads respectively on
+two cores with their CPU caches, may <code>true sharing</code> and
+<code>false sharing</code> happen to data? Please explain your answers
+for both. (4 points)</p>
+<div class="page-break"></div>
+
+<h3 id="4-digital-circuit-and-finite-state-machine-16-points">4. Digital
+circuit and finite-state machine (16 points)</h3>
+<p>Li Hua has built a 2-way set-associative cache. To simplify, she
+assumes that the cache is always warmed up, and thus the cache blocks
+are always valid. She asks you to make a small part of the cache
+controller using a Moore FSM to manage the LRU information of the cache,
+dubbed as “LRU-2 manager”. The LRU-2 manager is the same for each set of
+the cache. Therefore, you only need to build one of them and duplicate
+to manage all the sets in the cache.</p>
+<p>(a) Complete the state transition diagram of the LRU-2 manager below.
+Fill in the conditions that the FSM makes transitions between different
+states with the following options. There could be one or more possible
+options for each condition. Select all options that applies.</p>
+<p>A. Cache miss.<br />
+B. Block 0 cache hit.<br />
+C. Block 1 cache hit.</p>
+<p>Please also ignore the initial state of the LRU-2 manager and
+consider only the states shown in the figure below in this question.
+<code>{0, 1}</code> denotes that cache block 0 is recently visited,
+whereas <code>{1, 0}</code> denotes that cache block 1 is recently
+accessed.</p>
+<p>Diagram: two-state FSM with states <code>{0, 1}</code> and
+<code>{1, 0}</code>, self-loops on both states, and transitions in both
+directions. The transition-condition blanks are to be filled using
+A/B/C.</p>
+<p>(b) The three input signals <code>cache miss</code>,
+<code>block 0 cache hit</code> and <code>block 1 cache hit</code> are
+set to <code>1</code> only when the corresponding event occurs. At the
+same time, only one of these signals should be <code>1</code>, while all
+the other input combinations are considered as illegal inputs. Build a
+detector indicating whether the input combination is legal.</p>
+<p>First, complete the truth table below. Please use <code>1</code> to
+indicate legal inputs and <code>0</code> to indicate illegal inputs.</p>
+<table>
+<thead>
+<tr>
+<th>cache miss</th>
+<th>block 0 cache hit</th>
+<th>block 1 cache hit</th>
+<th>Legal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Next, build your circuit within the given space of the figure below.
+You can use ONLY <code>not</code>, 3-input <code>and</code>, and 3-input
+<code>or</code> gates. You may not need all the rows in the truth table,
+and you can add rows if you feel the space is insufficient.</p>
+<p>The detector that you are required to build is a ______ (select all
+that apply):</p>
+<p>A. digital circuit<br />
+B. synchronous circuit<br />
+C. register</p>
+<p>(c) For ease of implementation, please simplify the FSM with only 1
+bit to represent the two states: “block 0 recently accessed” denoted by
+state <code>LRU = 0</code> and “block 1 recently accessed” denoted by
+state <code>LRU = 1</code>. Please also ignore all the illegal input
+combinations mentioned in (b). Fill in the truth table below to realize
+the LRU-2 manager. There are exact number of rows for all the legal
+situations, so you should use up all the blanks. <code>LRU_n</code>
+indicates the current state of the FSM, and <code>LRU_{n+1}</code>
+indicates the next state of the FSM. An example is given in the first
+row of the truth table.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">cache miss</th>
+<th style="text-align: center;">block 0 cache hit</th>
+<th style="text-align: center;">block 1 cache hit</th>
+<th style="text-align: center;"><code>LRU_n (L_n)</code></th>
+<th style="text-align: center;"><code>LRU_{n+1} (L_{n+1})</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>Write down the logic expression of the truth table in the form of sum
+of minterm. To simplify, use <code>M</code> to represent
+<code>cache miss</code>, <code>hit0</code> for
+<code>block 0 cache hit</code>, <code>hit1</code> for
+<code>block 1 cache hit</code> and <code>L</code> for <code>LRU</code>
+in the logic expression. Leave the logic expression as it is and do not
+simplify.</p>
+<p><code>L_{n+1} = ____________________</code></p>
+<p>Now build your LRU-2 manager in the provided space below using
+exactly the logic expression above. Please assume that the output is the
+same as the LRU state. You can use ONLY <code>not</code>,
+<code>and</code> and <code>or</code> gates with arbitrary number of
+inputs.</p>
+<p>Diagram: block labeled “Build your LRU-2 manager below” with inputs
+<code>Cache miss</code>, <code>Block 0 cache hit</code>,
+<code>Block 1 cache hit</code>, one internal <code>DFF</code>, and
+output <code>LRU</code>.</p>
+<div class="page-break"></div>
+
+<h3 id="5-risc-v-12-points">5. RISC-V (12 points)</h3>
+<p>(a) Recursive Array Processing with Calling Conventions (8
+points)</p>
+<p>Li Hua is studying RISC-V recently. Please help her write a RISC-V
+assembly function <code>recursive_sum</code> that computes the sum of an
+array recursively while strictly adhering to the RISC-V calling
+convention. The function must meet the following rules:</p>
+<p>(1) Arguments:</p>
+<ul>
+<li><code>a0</code>: Base address of a 32-bit integer array (non-null,
+4-byte aligned).</li>
+<li><code>a1</code>: Current index (start at 0 for initial call).</li>
+<li><code>a2</code>: Length of the array, i.e., <code>n</code> (assume
+<code>n &gt;= 0</code>).</li>
+</ul>
+<p>(2) Return:</p>
+<p>Sum of elements from <code>array[index]</code> to
+<code>array[length-1]</code> in <code>a0</code>. Return 0 if
+<code>index &gt;= length</code> (base case).</p>
+<p>(3) Requirements:</p>
+<ul>
+<li>Use recursive function calls.</li>
+<li>Preserve necessary callee-saved registers (<code>s0-s11</code>,
+<code>ra</code>).</li>
+<li>Handle the stack properly (save/restore registers, adjust
+<code>sp</code>).</li>
+<li>Use caller-saved registers (<code>t0-t6</code>, <code>a0-a7</code>)
+where appropriate.</li>
+</ul>
+<p>(4) Example: For <code>array = [5, -3, 2]</code>,
+<code>recursive_sum(array, 0, 3)</code> should return 4
+(<code>5 + -3 + 2</code>).</p>
+<p>Fill in the following RISC-V assembly code (assume on a 32-bit
+platform). Hints are provided at each instruction to be filled in:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode asm"><code class="sourceCode fasm"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">recursive_sum:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    # Prologue<span class="op">:</span> Save callee<span class="op">-</span>saved registers <span class="op">and</span> ra</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    addi <span class="kw">sp</span><span class="op">,</span> ________________        <span class="op">#</span> Allocate stack frame for needed regs</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    sw ra<span class="op">,</span> __________________        <span class="op">#</span> Save return address to stack</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    _________________________        <span class="op">#</span> Save s0 <span class="op">(</span>callee<span class="op">-</span>saved<span class="op">)</span> to stack</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    _________________________        <span class="op">#</span> Save s1 <span class="op">(</span>callee<span class="op">-</span>saved<span class="op">)</span> to stack</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    # Base case<span class="op">:</span> if index <span class="op">&gt;=</span> length<span class="op">,</span> return <span class="dv">0</span> <span class="op">(</span>use a branch instruction<span class="op">)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    _________________________<span class="op">,</span> base_case</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    # Recursive case<span class="op">:</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    addi ____________________        <span class="op">#</span> s0 <span class="op">=</span> array base address</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    addi ____________________        <span class="op">#</span> s1 <span class="op">=</span> current index</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    # <span class="bu">Load</span> array<span class="op">[</span>index<span class="op">]</span> into t0</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    slli ____________________        <span class="op">#</span> t0 <span class="op">=</span> index <span class="op">*</span> <span class="dv">4</span> <span class="op">(</span><span class="dt">byte</span> offset<span class="op">)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">add</span> _____________________        <span class="op">#</span> t0 <span class="op">=</span> <span class="op">&amp;</span>array<span class="op">[</span>index<span class="op">]</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    lw t1<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>t0<span class="op">)</span>                    <span class="op">#</span> t1 <span class="op">=</span> array<span class="op">[</span>index<span class="op">]</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    # Prepare arguments for next call<span class="op">:</span> recursive_sum<span class="op">(</span>array<span class="op">,</span> index<span class="op">+</span><span class="dv">1</span><span class="op">,</span> length<span class="op">),</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    # note that you may <span class="op">not</span> need all the lines before jal</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    jal recursive_sum                <span class="op">#</span> Recursive call <span class="op">(</span>result in a0<span class="op">)</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    # <span class="bu">Add</span> array<span class="op">[</span>index<span class="op">]</span> to the recursive result</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    _________________________        <span class="op">#</span> a0 <span class="op">+=</span> array<span class="op">[</span>index<span class="op">]</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    j exit</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="fu">base_case:</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    _________________________        <span class="op">#</span> Return <span class="dv">0</span> for base case</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="fu">exit:</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    # Epilogue<span class="op">:</span> Restore saved registers <span class="op">and</span> return</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    _________________________</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    addi <span class="kw">sp</span><span class="op">,</span> ________________        <span class="op">#</span> Deallocate stack</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">ret</span></span></code></pre></div>
+<p>(b) Li Hua then has following questions for your critical thinking.
+(4 points)</p>
+<p>(i) How many stack frames are created for an array of length
+<code>n</code>? Explain what each stack frame is allocated for. Then try
+computing the total stack space (in bytes) that is needed to process
+this array.</p>
+<p>(ii) What would happen if you forget to save <code>ra</code> on the
+stack? Please explain your answer.</p>
+<div class="page-break"></div>
+
+<h3 id="6-numbers-pipeline-and-memory-hierarchy-20-points">6. Numbers,
+Pipeline, and Memory Hierarchy (20 points)</h3>
+<p>Li Hua plans to sum up the elements of an array that holds all 32-bit
+integers. She has written seven lines of RISC-V codes as shown below
+(<code>I0</code> to <code>I6</code>).</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode asm"><code class="sourceCode fasm"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a># Initially t0 is the base address of an array of <span class="dv">32</span><span class="op">-</span>bit integers<span class="op">.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a># t4 holds the address that is just beyond the array</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">I0:</span> li t3<span class="op">,</span> <span class="dv">0</span>           <span class="op">#</span> <span class="dv">0</span> <span class="op">--&gt;</span> t3</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>A<span class="op">)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">I1:</span> beq t0<span class="op">,</span> t4<span class="op">,</span> I6</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>B<span class="op">)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">I2:</span> lw t2<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>t0<span class="op">)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>C<span class="op">)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">I3:</span> <span class="bu">add</span> t3<span class="op">,</span> t3<span class="op">,</span> t2</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>D<span class="op">)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">I4:</span> addi t0<span class="op">,</span> t0<span class="op">,</span> <span class="dv">4</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>E<span class="op">)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">I5:</span> j I1</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>________________       <span class="op">#</span> <span class="op">(</span>F<span class="op">)</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">I6:</span> sw t3<span class="op">,</span> <span class="dv">0</span><span class="op">(</span>t1<span class="op">)</span>       <span class="op">#</span> t1 holds a memory address to save result</span></code></pre></div>
+<p>(a) Hamming ECC (2 points)</p>
+<p>Li Hua finds that, before the execution of this program,
+<code>t3</code> carries an 8-bit signed char that is <code>-25</code> in
+the decimal format and stored in the two's-complement representation. Li
+Hua executes an instruction of logical left shift by three onto
+<code>t3</code>. After the shift operation, Li Hua asks you to get the
+least significant 11 bits of <code>t3</code> and correspondingly form a
+11-bit data-word in the following way, i.e., the LSB of <code>t3</code>
+is the 11th bit of data-word, the second LSB is the 10th bit, and so
+forth. Please apply Hamming ECC to this data-word and you shall obtain a
+code-word which is ________________ in the hexadecimal format (for this
+question you do not need to add one extra parity bit at the MSB).</p>
+<p>(b) Pipeline (6 points)</p>
+<p>(i) In Li Hua's program, you find that some computations can be
+avoided on elements that are zeros and suggest that Li Hua could add one
+or few <code>beqz</code> instructions in the program. Six places, i.e.,
+(A) to (F), are marked for you in the original program. Put the least
+and correct <code>beqz</code> instruction(s) onto one or some of these
+places.</p>
+<p>(ii) Now Li Hua and you are going to run the original program
+(<code>I0</code> to <code>I6</code>) on a basic five-stage integer
+pipeline with separate instruction and data caches. Fill in the table
+below all hazards for <code>I1</code> to <code>I4</code> instructions in
+one loop iteration. If there is no hazard between any pair of two
+instructions, put <code>N</code>. If there is a data hazard in between,
+put <code>D</code>. If there is a control hazard in between, put
+<code>C</code>. If there is a structural hazard in between, put
+<code>S</code>. Li Hua has filled <code>N</code> for you between
+<code>I3</code> and <code>I4</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Instructions</th>
+<th>I1</th>
+<th>I2</th>
+<th>I3</th>
+<th>I4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I1</td>
+<td>-</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>I2</td>
+<td>-</td>
+<td>-</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>I3</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>N</td>
+</tr>
+<tr>
+<td>I4</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>(c) Virtual Memory and Cache (12 points)</p>
+<p>Now let us consider the memory accesses of the original program that
+Li Hua has written. Assume that Li Hua has bought a memory which is a
+simple byte-addressable system with 32-byte pages and a linear (i.e.,
+single-level) page table. The virtual address (VA) is in 12 bits while
+the physical address (PA) is in 10 bits. Assume that there is a perfect
+TLB that always effectively maps the addresses. All physical pages that
+are not being used are organized in one list, namely the free page list,
+which in physical page numbers (PPNs) has <code>0x01</code>,
+<code>0x03</code>, <code>0x05</code>, <code>0x07</code>,
+<code>0x09</code>. You need to allocate them in this order when a page
+fault happens.</p>
+<p>Note that for this question, there is a single-level unified cache on
+top of main memory. This cache is direct-mapped, write-allocate, and
+physically-indexed-physically-tagged, which means that PA is the address
+used to access the cache. The size of a cache block is 8 bytes and there
+are four cache blocks. At first, the cache is not empty, but has some
+valid data before Li Hua's program executes (see Table 3).</p>
+<p>Now you run the program that Li Hua has prepared with <code>I0</code>
+to <code>I6</code>. Initially, the VA of instruction <code>I0</code> is
+<code>0x11C</code>, while the VAs that <code>t0</code>, <code>t1</code>,
+and <code>t4</code> hold are <code>0x0F8</code>, <code>0x020</code>, and
+<code>0x0FC</code>, respectively. Please fill in the following
+tables:</p>
+<ul>
+<li>Table 1, describing the PPN, page hit or fault, and physical
+addresses for memory accesses of all instructions and data.</li>
+<li>Table 2, describing a part of the linear page table from VPN to PPN
+after the last memory access for all instructions and data.</li>
+<li>Table 3, describing the cache after the last memory access for all
+instructions and data.</li>
+</ul>
+<p>Please write your answers in three tables in the hexadecimal format.
+Li Hua has already filled some slots after the first memory access as
+the hint for you. Please add more rows in Table 1 if you think there are
+not sufficient. You may also leave some rows blank if you think there
+are too many. As to Table 2 and Table 3, leave entries blank if you
+think they are not used in the process of running Li Hua's program.</p>
+<p>In addition, after executing all instructions, the hit rate of cache
+is ________________ (in percentage, i.e., <code>x%</code>).</p>
+<p>Table 1: Memory Access Trace</p>
+<table>
+<thead>
+<tr>
+<th>Virtual address</th>
+<th>PPN</th>
+<th>Page hit/fault</th>
+<th>Physical address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x11C</code></td>
+<td><code>0x02</code></td>
+<td>hit</td>
+<td><code>0x05C</code></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Table 2: VPN to PPN Mapping Entries</p>
+<table>
+<thead>
+<tr>
+<th>VPN</th>
+<th>PPN (excluding valid bit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x03</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td><code>0x00</code></td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>0x02</code></td>
+</tr>
+<tr>
+<td><code>0x09</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x0A</code></td>
+<td><code>0x04</code></td>
+</tr>
+<tr>
+<td><code>0x0B</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>0x06</code></td>
+</tr>
+<tr>
+<td><code>0x0D</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>0x0E</code></td>
+<td><code>0x08</code></td>
+</tr>
+<tr>
+<td><code>0x0F</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Table 3: Tags of Cache Blocks</p>
+<table>
+<thead>
+<tr>
+<th>Block Number</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tags (Initially)</td>
+<td><code>0x0A</code></td>
+<td><code>0x0B</code></td>
+<td><code>0x0C</code></td>
+<td><code>0x0D</code></td>
+</tr>
+<tr>
+<td>Tags (Finally)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="page-break"></div>
+
+<h3 id="7-datapath-16-points">7. Datapath (16 points)</h3>
+<p>Li Hua has got the following datapath of a single-cycle RISC-V
+processor.</p>
+<p><img src="assets/2025exam_q7_datapath.png"
+alt="Question 7 datapath" /></p>
+<p>Diagram: single-cycle RISC-V datapath with PC register, instruction
+memory, register file, immediate generator, ALU, data memory,
+controller, and muxes. Wires marked <code>A</code>, <code>B</code>, and
+<code>C</code>; control signals include <code>pc_src</code>,
+<code>reg_en</code>, <code>imm</code>, <code>is_beq</code>,
+<code>op2</code>, <code>ALU</code>, <code>re</code>, <code>we</code>,
+and <code>wb_src</code>.</p>
+<p>(a) Control Signals and Simulation (10 points)</p>
+<p>Li Hua is to run the below RISC-V program (on the left) on the given
+datapath, with the initial memory content below (on the right).</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode asm"><code class="sourceCode fasm"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>// Starts at address <span class="bn">0x100</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>addi t0<span class="op">,</span> x0<span class="op">,</span> <span class="dv">8</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">label:</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  lw t0<span class="op">,</span> <span class="op">-</span><span class="dv">4</span><span class="op">(</span>t0<span class="op">)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">add</span> t0<span class="op">,</span> t0<span class="op">,</span> t0</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  beq t0<span class="op">,</span> x0<span class="op">,</span> label</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  sw x0<span class="op">,</span> <span class="dv">4</span><span class="op">(</span>t0<span class="op">)</span></span></code></pre></div>
+<p>Initial memory content:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Address</th>
+<th style="text-align: center;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>0x00</code></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>0x04</code></td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>0x08</code></td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>0x0C</code></td>
+<td style="text-align: center;">4</td>
+</tr>
+</tbody>
+</table>
+<p>The control signals for the immediate number generator
+(<code>imm</code>) and ALU are defined as follows. The ALU provides the
+judgement result (branch or not) for the <code>beq</code> instruction
+through wire <code>B</code>.</p>
+<p>Immediate generator:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">imm</th>
+<th
+style="text-align: center;"><code>imm &lt;- SignExtend{...}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>instru[31:25|11:7]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>instru[31:20]</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td
+style="text-align: center;"><code>instru[31|7|30:25|11:8],0</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td
+style="text-align: center;"><code>instru[31:12],000000000000</code></td>
+</tr>
+</tbody>
+</table>
+<p>ALU:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ALU</th>
+<th style="text-align: center;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>op1 - op2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>op1 + op2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>op1 &amp; op2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>op1 | op2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>(op1 == op2) ? 1 : 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>(i) Please determine proper control signals for all instructions,
+using <code>X</code> to denote “don't care”. If a signal can be
+arbitrary, you shall write <code>X</code> to receive the point(s). To
+save power, unnecessary memory accesses shall be avoided.</p>
+<table>
+<thead>
+<tr>
+<th>instruction</th>
+<th>imm</th>
+<th>reg_en</th>
+<th>is_beq</th>
+<th>op2</th>
+<th>ALU</th>
+<th>re</th>
+<th>we</th>
+<th>wb_src</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addi</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lw</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>add</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>beq</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sw</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(ii) Please determine data on wires marked with <code>A</code>,
+<code>B</code> and <code>C</code> during execution of each instruction.
+If data on some wire cannot be determined, e.g., it depends on a “don't
+care” signal or an unknown signal, register value or memory content, you
+shall write <code>X</code> in the corresponding table cell to receive
+points. You shall write numbers in decimal format and write negative
+numbers directly with its sign instead of in two's complement.</p>
+<table>
+<thead>
+<tr>
+<th>instruction</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addi</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lw</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>add</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>beq</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sw</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(b) Critical Path (6 points)</p>
+<p>Assume the controller and reading memory, and regfile are fully
+combinational, and all delays are given in the following table.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Component</th>
+<th style="text-align: center;">Combinational Delay (ps)</th>
+<th style="text-align: center;">Clk-to-Q (ps)</th>
+<th style="text-align: center;">Setup (ps)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">PC Reg.</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr>
+<td style="text-align: center;">Adder</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">MUX</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Memory (read)</td>
+<td style="text-align: center;">800</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Regfile (read)</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Imm. Gen.</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">ALU</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">AND Gate</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Controller (logic)</td>
+<td style="text-align: center;">250</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>(i) Calculate for each listed component when their outputs are
+available with respect to the clock edge, i.e., the signal time delay
+after the clock edge. Alert: Be patient and careful, as errors may
+propagate.</p>
+<table>
+<thead>
+<tr>
+<th>PC Reg</th>
+<th>IMem</th>
+<th>Ctrl.</th>
+<th>Imm.</th>
+<th>Regfile</th>
+<th>MUX(op2)</th>
+<th>ALU</th>
+<th>DMem</th>
+<th>MUX(wb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(ii) Identify the critical path from PC register to regfile write in
+all cases, by enumerating components in the propagation order (e.g.,
+<code>PC -&gt; Control -&gt; MUX(op2) -&gt; Regfile</code>).</p>
+<p>(iii) Calculate the maximum frequency in terms of
+<code>t_clk-to-q</code>, <code>t_comb</code> and <code>t_setup</code>
+for a general synchronized circuit. Write down the expression in the
+answer sheet.</p>
+</body>
+</html>
